@@ -89,7 +89,7 @@ function point(e){let r=$("mapwrap").getBoundingClientRect();return{x:(e.clientX
 function moveCar(e){let p=point(e),c=$("car");c.style.left=Math.max(3,Math.min(97,p.x))+"%";c.style.top=Math.max(4,Math.min(96,p.y))+"%"}
 $("car").addEventListener("pointerdown",e=>{dragging=true;$("car").setPointerCapture(e.pointerId);e.preventDefault()});
 $("car").addEventListener("pointermove",e=>{if(dragging)moveCar(e)});
-$("car").addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;let p=point(e),d=order[index],z=document.querySelector(`.zone[data-id="${d.id}"]`),dx=p.x-parseFloat(z.style.left),dy=p.y-parseFloat(z.style.top);if(Math.hypot(dx,dy)<11){index++;chime();speak("Bravo! Poklon je dostavljen!");setTimeout(()=>{setCarStart();nextMission()},650)}else{speak("Pogledaj karticu još jednom. Pronađi isti znak!")}})
+if(Math.hypot(dx,dy)<11){index++;chime();speak("Ho, ho, ho! Bravo, Lazo! Poklon je dostavljen!");setTimeout(()=>{setCarStart();nextMission()},650)}
 $("start").onclick=startGame;$("again").onclick=startGame;$("restart").onclick=startGame;$("say").onclick=()=>{if(order[index])speak(order[index].say)};$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔔 Zvuk: uključen":"🔕 Zvuk: isključen";if(!soundOn&&"speechSynthesis"in window)speechSynthesis.cancel()};$("print").onclick=()=>window.print();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>
