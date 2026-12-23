@@ -29,34 +29,34 @@ button{font:inherit;touch-action:manipulation;cursor:pointer}.app{max-width:980p
 <div class="top"><div class="brand">🎄 LAZA – DEDA MRAZOV POMOĆNIK</div><div class="pill" id="score">Dostave: 0 / 7</div></div>
 <section id="welcome" class="panel">
  <div class="intro"><div class="santa">🎅</div><div><h1>Zdravo, Lazo!</h1><p>Deda Mrazu treba tvoja pomoć. Razvezi poklone po prazničnom gradu!</p></div></div>
- <div style="display:flex;justify-content:center;margin:12px 0"><img src="assets/poklon.png" alt="Božićni poklon" style="width:100px;height:100px;object-fit:contain"></div>
+ <div style="display:flex;justify-content:center;margin:12px 0"><img src="poklon.png" alt="Božićni poklon" style="width:100px;height:100px;object-fit:contain"></div>
  <div style="text-align:center"><button class="primary" id="start">🎁 POČNI DOSTAVU</button></div>
 </section>
 <section id="play" class="hidden">
- <div class="panel mission"><img id="missionImg" src="assets/pekara.png" alt="Znak mesta za dostavu"><div><strong id="missionTitle">Pronađi isto mesto na mapi!</strong><small id="missionHint">Povuci autić prstom do odgovarajuće zgrade.</small></div></div>
+ <div class="panel mission"><img id="missionImg" src="pekara.png" alt="Znak mesta za dostavu"><div><strong id="missionTitle">Pronađi isto mesto na mapi!</strong><small id="missionHint">Povuci autić prstom do odgovarajuće zgrade.</small></div></div>
  <div class="gamebar"><div class="progress" id="progress">Dostava 1 od 7</div><button class="secondary" id="say">🔊 Ponovi zadatak</button></div>
  <div class="mapwrap" id="mapwrap">
-  <img class="map" src="assets/grad.webp" alt="Praznični grad sa putevima i zgradama">
+  <img class="map" src="grad.webp" alt="Praznični grad sa putevima i zgradama">
   <div class="zone" data-id="pekara" style="left:17%;top:10%"></div><div class="zone" data-id="skola" style="left:50%;top:10%"></div><div class="zone" data-id="posta" style="left:82%;top:11%"></div><div class="zone" data-id="vatrogasci" style="left:18%;top:44%"></div><div class="zone" data-id="bolnica" style="left:82%;top:44%"></div><div class="zone" data-id="vrtic" style="left:57%;top:66%"></div><div class="zone" data-id="kucica" style="left:85%;top:86%"></div>
-  <div class="car" id="car" aria-label="Laza u dostavnom autiću"><img src="assets/laza-car.svg" alt="Laza vozi crveni dostavni autić" style="width:100%;height:100%;object-fit:contain;pointer-events:none"></div>
+  <div class="car" id="car" aria-label="Laza u dostavnom autiću"><img src="laza-car.svg" alt="Laza vozi crveni dostavni autić" style="width:100%;height:100%;object-fit:contain;pointer-events:none"></div>
  </div>
  <p class="maphelp">☝️ Stavi prst na autić i prevuci ga do zgrade sa istim znakom sa kartice.</p>
  <div class="controls"><button class="secondary" id="restart">↻ Počni ispočetka</button><button class="secondary" id="sound">🔔 Zvuk: uključen</button></div>
 </section>
 <section id="done" class="diplomaBox hidden">
  <div class="santa">🎅 ⭐ 🎄</div><h1 style="color:#a51d29;margin:4px">Bravo, Lazo!</h1><p>Deda Mraz ti zahvaljuje. Uspešno si dostavio sve poklone!</p>
- <div class="diplomaStage"><img src="assets/diploma.png" alt="Diploma Deda Mrazovog pomoćnika"><div class="diplomaText"><div class="name">LAZA</div><div class="line">Deda Mrazov pomoćnik</div><div class="date" id="diplomaDate"></div></div></div>
+ <div class="diplomaStage"><img src="diploma.png" alt="Diploma Deda Mrazovog pomoćnika"><div class="diplomaText"><div class="name">LAZA</div><div class="line">Deda Mrazov pomoćnik</div><div class="date" id="diplomaDate"></div></div></div>
  <div class="controls noPrint"><button class="primary" id="print">🖨️ Odštampaj diplomu</button><button class="secondary" id="again">🎁 Igraj ponovo</button></div>
 </section><div class="footer">Mala praznična avantura za Lazu ❤️</div></div>
 <script>
 const destinations=[
-{id:"vatrogasci",img:"assets/vatrogasci.png",say:"Odnesi poklon vatrogascima! Pronađi znak sa plamenom."},
-{id:"pekara",img:"assets/pekara.png",say:"Odnesi poklon u pekaru! Pronađi znak sa hlebom."},
-{id:"posta",img:"assets/posta.png",say:"Odnesi poklon u poštu! Pronađi znak sa pismom."},
-{id:"skola",img:"assets/skola.png",say:"Odnesi poklon u školu! Pronađi decu sa knjigama."},
-{id:"vrtic",img:"assets/vrtic.png",say:"Odnesi poklon u vrtić! Pronađi decu koja se drže za ruke."},
-{id:"bolnica",img:"assets/bolnica.png",say:"Odnesi poklon u bolnicu! Pronađi plavi krst."},
-{id:"kucica",img:"assets/kucica.jpg",say:"Odnesi poklon u kućicu! Pronađi znak kuće."}
+{id:"vatrogasci",img:"vatrogasci.png",say:"Odnesi poklon vatrogascima! Pronađi znak sa plamenom."},
+{id:"pekara",img:"pekara.png",say:"Odnesi poklon u pekaru! Pronađi znak sa hlebom."},
+{id:"posta",img:"posta.png",say:"Odnesi poklon u poštu! Pronađi znak sa pismom."},
+{id:"skola",img:"skola.png",say:"Odnesi poklon u školu! Pronađi decu sa knjigama."},
+{id:"vrtic",img:"vrtic.png",say:"Odnesi poklon u vrtić! Pronađi decu koja se drže za ruke."},
+{id:"bolnica",img:"bolnica.png",say:"Odnesi poklon u bolnicu! Pronađi plavi krst."},
+{id:"kucica",img:"kucica.jpg",say:"Odnesi poklon u kućicu! Pronađi znak kuće."}
 ];
 let order=[],index=0,soundOn=true,dragging=false,audioCtx=null;
 const $=id=>document.getElementById(id);
