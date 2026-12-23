@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#b51f2b">
+<meta name="description" content="Laza pomaže Deda Mrazu da dostavi poklone po prazničnom gradu.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Laza – Deda Mrazov pomoćnik</title>
+<style>
+:root{--red:#b51f2b;--green:#176b45;--cream:#fff9ec;--ink:#34251d;--gold:#f4c85b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#dff4ff,#fff8ed 55%,#eaf7ed);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;touch-action:manipulation;cursor:pointer}.app{max-width:980px;margin:auto;padding:12px 12px 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.brand{font-weight:900;color:#9e1e28;font-size:clamp(17px,4vw,25px);line-height:1.1}.pill{background:#fff;border:2px solid #f1d9a3;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px}
+.panel{background:#fffdf7;border:3px solid #f3d79c;border-radius:20px;padding:12px;box-shadow:0 5px 0 #e7c88d;margin-bottom:12px}.intro{display:flex;align-items:center;gap:12px}.santa{font-size:42px;flex:0 0 auto}.intro h1{font-size:clamp(19px,4vw,26px);margin:0 0 3px;color:#a51d29}.intro p{margin:0;font-size:14px}
+.primary{border:0;border-radius:16px;background:var(--red);color:white;font-weight:900;padding:13px 20px;box-shadow:0 4px 0 #79131d}.secondary{border:2px solid #e5c57d;border-radius:14px;background:#fff;color:#633d20;font-weight:800;padding:10px 14px}.hidden{display:none!important}
+.mission{display:flex;align-items:center;gap:12px}.mission img{width:94px;height:94px;object-fit:contain;background:#fff;border-radius:15px;border:2px solid #f0d9a4}.mission strong{display:block;font-size:18px;color:#9e1e28}.mission small{display:block;font-size:13px;margin-top:3px}
+.gamebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.progress{font-weight:900;color:#236746}
+.mapwrap{position:relative;width:100%;overflow:hidden;border:4px solid white;border-radius:18px;box-shadow:0 5px 0 #c6dce3;background:#dff2fa;touch-action:none;user-select:none}.map{display:block;width:100%;height:auto;pointer-events:none}
+.zone{position:absolute;border:2px dashed transparent;border-radius:50%;transform:translate(-50%,-50%);width:14%;height:19%;pointer-events:none}.zone.active{border-color:#e32d36;background:#fff7a033;box-shadow:0 0 0 5px #fff8}
+.car{position:absolute;left:20%;top:90%;width:10%;height:12%;display:flex;align-items:center;justify-content:center;font-size:clamp(32px,7vw,60px);filter:drop-shadow(0 3px 2px #3338);touch-action:none;transform:translate(-50%,-50%);z-index:5;cursor:grab}
+.maphelp{font-size:12px;text-align:center;color:#634e3d;margin:7px 0 0}.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.footer{font-size:12px;text-align:center;color:#765f4b;margin-top:14px}
+.diplomaBox{text-align:center;background:#fffdf7;border:3px solid #e9c77e;border-radius:20px;padding:12px}.diplomaStage{position:relative;max-width:720px;margin:10px auto}.diplomaStage img{display:block;width:100%;height:auto}.diplomaText{position:absolute;left:24%;right:8%;top:40%;text-align:center;color:#8d1b24;font-weight:900}.diplomaText .name{font-family:Georgia,serif;font-size:clamp(24px,5vw,42px)}.diplomaText .line{font-size:clamp(12px,2.4vw,18px);margin-top:5px}.diplomaText .date{font-size:clamp(10px,1.8vw,14px);margin-top:7px;color:#5a4938}
+@media(max-width:520px){.app{padding:8px}.panel{padding:10px}.mission img{width:76px;height:76px}.gamebar{font-size:13px}.mapwrap{border-width:3px}.maphelp{font-size:11px}}
+@media print{body{background:white}.top,.noPrint,.footer{display:none!important}.app{max-width:none;padding:0}.diplomaBox{border:0;box-shadow:none}.diplomaStage{max-width:100%;width:100%;margin:0}.diplomaText .name{font-size:42px}}
+</style>
+</head>
+<body><div class="app">
+<div class="top"><div class="brand">🎄 LAZA – DEDA MRAZOV POMOĆNIK</div><div class="pill" id="score">Dostave: 0 / 7</div></div>
+<section id="welcome" class="panel">
+ <div class="intro"><div class="santa">🎅</div><div><h1>Zdravo, Lazo!</h1><p>Deda Mrazu treba tvoja pomoć. Razvezi poklone po prazničnom gradu!</p></div></div>
+ <div style="display:flex;justify-content:center;margin:12px 0"><img src="assets/poklon.png" alt="Božićni poklon" style="width:100px;height:100px;object-fit:contain"></div>
+ <div style="text-align:center"><button class="primary" id="start">🎁 POČNI DOSTAVU</button></div>
+</section>
+<section id="play" class="hidden">
+ <div class="panel mission"><img id="missionImg" src="assets/pekara.png" alt="Znak mesta za dostavu"><div><strong id="missionTitle">Pronađi isto mesto na mapi!</strong><small id="missionHint">Povuci autić prstom do odgovarajuće zgrade.</small></div></div>
+ <div class="gamebar"><div class="progress" id="progress">Dostava 1 od 7</div><button class="secondary" id="say">🔊 Ponovi zadatak</button></div>
+ <div class="mapwrap" id="mapwrap">
+  <img class="map" src="assets/grad.webp" alt="Praznični grad sa putevima i zgradama">
+  <div class="zone" data-id="pekara" style="left:17%;top:10%"></div><div class="zone" data-id="skola" style="left:50%;top:10%"></div><div class="zone" data-id="posta" style="left:82%;top:11%"></div><div class="zone" data-id="vatrogasci" style="left:18%;top:44%"></div><div class="zone" data-id="bolnica" style="left:82%;top:44%"></div><div class="zone" data-id="vrtic" style="left:57%;top:66%"></div><div class="zone" data-id="kucica" style="left:85%;top:86%"></div>
+  <div class="car" id="car" aria-label="Laza u dostavnom autiću"><img src="assets/laza-car.svg" alt="Laza vozi crveni dostavni autić" style="width:100%;height:100%;object-fit:contain;pointer-events:none"></div>
+ </div>
+ <p class="maphelp">☝️ Stavi prst na autić i prevuci ga do zgrade sa istim znakom sa kartice.</p>
+ <div class="controls"><button class="secondary" id="restart">↻ Počni ispočetka</button><button class="secondary" id="sound">🔔 Zvuk: uključen</button></div>
+</section>
+<section id="done" class="diplomaBox hidden">
+ <div class="santa">🎅 ⭐ 🎄</div><h1 style="color:#a51d29;margin:4px">Bravo, Lazo!</h1><p>Deda Mraz ti zahvaljuje. Uspešno si dostavio sve poklone!</p>
+ <div class="diplomaStage"><img src="assets/diploma.png" alt="Diploma Deda Mrazovog pomoćnika"><div class="diplomaText"><div class="name">LAZA</div><div class="line">Deda Mrazov pomoćnik</div><div class="date" id="diplomaDate"></div></div></div>
+ <div class="controls noPrint"><button class="primary" id="print">🖨️ Odštampaj diplomu</button><button class="secondary" id="again">🎁 Igraj ponovo</button></div>
+</section><div class="footer">Mala praznična avantura za Lazu ❤️</div></div>
+<script>
+const destinations=[
+{id:"vatrogasci",img:"assets/vatrogasci.png",say:"Odnesi poklon vatrogascima! Pronađi znak sa plamenom."},
+{id:"pekara",img:"assets/pekara.png",say:"Odnesi poklon u pekaru! Pronađi znak sa hlebom."},
+{id:"posta",img:"assets/posta.png",say:"Odnesi poklon u poštu! Pronađi znak sa pismom."},
+{id:"skola",img:"assets/skola.png",say:"Odnesi poklon u školu! Pronađi decu sa knjigama."},
+{id:"vrtic",img:"assets/vrtic.png",say:"Odnesi poklon u vrtić! Pronađi decu koja se drže za ruke."},
+{id:"bolnica",img:"assets/bolnica.png",say:"Odnesi poklon u bolnicu! Pronađi plavi krst."},
+{id:"kucica",img:"assets/kucica.jpg",say:"Odnesi poklon u kućicu! Pronađi znak kuće."}
+];
+let order=[],index=0,soundOn=true,dragging=false,audioCtx=null;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function speak(t){if(!soundOn)return;if("speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="sr-RS";u.rate=.83;u.pitch=1.05;speechSynthesis.speak(u)}}
+function chime(){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();[660,880,1100].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.12+.22);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.12);o.stop(audioCtx.currentTime+i*.12+.24)})}catch(e){}}
+function setCarStart(){$("car").style.left="20%";$("car").style.top="90%"}
+function updateScore(){$("score").textContent=`Dostave: ${index} / ${destinations.length}`;$("progress").textContent=`Dostava ${Math.min(index+1,7)} od 7`}
+function startGame(){order=shuffle(destinations);index=0;$("welcome").classList.add("hidden");$("done").classList.add("hidden");$("play").classList.remove("hidden");setCarStart();nextMission()}
+function nextMission(){if(index>=order.length){finish();return}let d=order[index];$("missionImg").src=d.img;$("missionImg").alt="Slikovni znak za odredište";$("missionTitle").textContent="Pronađi isto mesto na mapi!";$("missionHint").textContent="Povuci autić prstom do zgrade sa istim znakom.";document.querySelectorAll(".zone").forEach(z=>z.classList.toggle("active",z.dataset.id===d.id));updateScore();speak(d.say)}
+function finish(){$("play").classList.add("hidden");$("done").classList.remove("hidden");$("score").textContent="🏆 Sve dostave završene!";$("diplomaDate").textContent=new Intl.DateTimeFormat("sr-RS",{day:"numeric",month:"long",year:"numeric"}).format(new Date());chime();speak("Bravo Lazo! Sve poklone si dostavio. Ti si Deda Mrazov pomoćnik!")}
+function point(e){let r=$("mapwrap").getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100}}
+function moveCar(e){let p=point(e),c=$("car");c.style.left=Math.max(3,Math.min(97,p.x))+"%";c.style.top=Math.max(4,Math.min(96,p.y))+"%"}
+$("car").addEventListener("pointerdown",e=>{dragging=true;$("car").setPointerCapture(e.pointerId);e.preventDefault()});
+$("car").addEventListener("pointermove",e=>{if(dragging)moveCar(e)});
+$("car").addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;let p=point(e),d=order[index],z=document.querySelector(`.zone[data-id="${d.id}"]`),dx=p.x-parseFloat(z.style.left),dy=p.y-parseFloat(z.style.top);if(Math.hypot(dx,dy)<11){index++;chime();speak("Bravo! Poklon je dostavljen!");setTimeout(()=>{setCarStart();nextMission()},650)}else{speak("Pogledaj karticu još jednom. Pronađi isti znak!")}})
+$("start").onclick=startGame;$("again").onclick=startGame;$("restart").onclick=startGame;$("say").onclick=()=>{if(order[index])speak(order[index].say)};$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔔 Zvuk: uključen":"🔕 Zvuk: isključen";if(!soundOn&&"speechSynthesis"in window)speechSynthesis.cancel()};$("print").onclick=()=>window.print();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>

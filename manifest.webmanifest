@@ -1,0 +1,9 @@
+{
+  "name": "Laza – Deda Mrazov pomoćnik",
+  "short_name": "Lazina dostava",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8ed",
+  "theme_color": "#b51f2b",
+  "icons": []
+}
